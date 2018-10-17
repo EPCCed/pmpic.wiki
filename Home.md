@@ -1,0 +1,94 @@
+# Welcome to the PMPIC wiki
+
+## Physics in PMPIC
+
+The MPIC model is described [here](https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3319). 
+
+## PMPIC development
+
+Parallel MPIC was developed as part of the eCSE project "A fully Lagrangian dynamical core for the Met Office NERC Cloud Model" 
+
+## Components
+
+==> basic_parcelsetup/src/basic_parcelsetup.F90 <==  
+!basic parcel setup - parcels are created to fill the volume with n_per_dir parcels per  
+!grid cell per direction. Only x, y and z and vol. All the other proeprties are zero  
+
+==> debugger/src/debugger.F90 <==  
+!> General purpose debugger. By changing the priority and other logic we can plug it in  
+!! whereever we want in the run to dump out information  
+
+==> decomposition/src/decomposition.F90 <==  
+!> Parallel decomposition to determine the grid points and data columns that  
+!! are located on this process.  
+
+==> euler_integrator/src/euler_integrator.F90 <==  
+!A basic Euler integrator component  
+
+==> grid2partest/src/grid2partest.F90 <==  
+!sets up some parcels and grids then tests grid2par  
+
+==> haloswapper/src/haloswapper.F90 <==  
+!> Performs halo swapping. In the parallel case this is between neighbouring processes  
+!! and in the serial case it still needs to wrap the halos around for the boundary conditions.   
+
+==> laplinv_test/src/laplinv.F90 <==  
+!component that tests the tridiagonal laplacian inversion method  
+
+==> modelsynopsis/src/modelsynopsis.F90 <==  
+!> Displays information about the current state_mod of the model run  
+
+==> parcel_mixing/src/parcel_mixing.F90 <==  
+! Allows for parcel mixing - both the absorbtion and removal of small parcels and adding in new parcels to fill holes  
+
+==> parcelsetup_base/src/parcelsetup_base.F90 <==  
+!reads in parcel options from config file and allocates memory  
+!also places uniformly placed parcels in cells  
+
+==> parcel_splitting/src/parcel_splitting.F90 <==  
+! This module splits parcels if they have obtained a stretch larger than 4  
+module parcel_splitting_mod  
+
+==> plume_parcelsetup/src/plume_parcelsetup.F90 <==  
+!reads in parcel options from config file and allocates memory  
+!also places uniformly placed parcels in cells  
+
+==> prescribed_parcel_velocity/src/velocity.F90 <==  
+!Component that prescribes parcel velocities  
+
+
+==> readfromfile_parcelsetup/src/readfromfile_parcelsetup.F90 <==  
+!Recovers the model state from a saved parcel dump
+
+==> rk4_integrator/src/rk4_integrator.F90 <==   
+!Runge Kutta 4th order integrator component   
+
+==> setup_grid/src/setup_grid.F90 <==  
+!Component to set up prognostic grids for Moist Parcel In Cell code   
+!This should be called before the parcelsetup component   
+
+==> simplesetup/src/simplesetup.F90 <==  
+! Sets up the thermal case
+
+==> terminationcheck/src/terminationcheck.F90 <==
+!> This component will check for termination conditions at stages of the model run and terminate that   
+!! specific stage if the parameters have been met   
+
+==> vort2vel/src/vort2vel.F90 <==  
+!component that obtains the velocity from the voticity via  
+! laplacian(A) = vort, where velocity = -curl(A)   
+
+==> vorticity_tendency/src/vorticity_tendency.F90 <==  
+!component that determines the vorticity tendency   
+
+==> writeparcels/src/writeparcels.F90 <==  
+!very basic parcel writing routine   
+
+## Included scripts
+
+display_grid.py: displays a field (currently buoyancy)  
+display_parcels.py: renders a field based on a Gaussian kernel   
+planner.py: calculates the aproximate memory footprint of PMPIC (total and per process)  
+timing.py: reads previously created timing data (need to specifify this beforehand in MONC configuration file)  
+visualise.py: older visualisation routine (obsolete?)  
+ 
