@@ -6,13 +6,13 @@ The MPIC model is described [here](https://rmets.onlinelibrary.wiley.com/doi/10.
 
 ## PMPIC development
 
-Parallel MPIC was developed as part of the eCSE project "A fully Lagrangian dynamical core for the Met Office NERC Cloud Model" 
+Parallel MPIC was developed as part of eCSE project 12-10 "A fully Lagrangian dynamical core for the Met Office NERC Cloud Model" 
 
 ## Components
 
 ==> basic_parcelsetup/src/basic_parcelsetup.F90 <==  
 !basic parcel setup - parcels are created to fill the volume with n_per_dir parcels per  
-!grid cell per direction. Only x, y and z and vol. All the other proeprties are zero  
+!grid cell per direction. Only x, y and z and vol. All the other properties are zero  
 
 ==> debugger/src/debugger.F90 <==  
 !> General purpose debugger. By changing the priority and other logic we can plug it in  
@@ -88,7 +88,7 @@ module parcel_splitting_mod
 
 display_grid.py: displays a field (currently buoyancy)  
 display_parcels.py: renders a field based on a Gaussian kernel   
-planner.py: calculates the aproximate memory footprint of PMPIC (total and per process)  
+planner.py: calculates the approximate memory footprint of PMPIC (total and per process)  
 timing.py: reads previously created timing data (need to specifify this beforehand in MONC configuration file)  
 visualise.py: older visualisation routine (obsolete?)  
  
