@@ -89,6 +89,6 @@ module parcel_splitting_mod
 display_grid.py: displays a field (currently buoyancy)  
 display_parcels.py: renders a field based on a Gaussian kernel   
 planner.py: calculates the approximate memory footprint of PMPIC (total and per process)  
-timing.py: reads previously created timing data (need to specifify this beforehand in MONC configuration file)  
+timing.py: reads previously created timing data (need to specify this beforehand in MONC configuration file)  
 visualise.py: older visualisation routine (obsolete?)  
  
