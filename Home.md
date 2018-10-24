@@ -79,10 +79,9 @@ module parcel_splitting_mod
 
 ==> terminationcheck/src/terminationcheck.F90 <==
 !> This component will check for termination conditions at stages of the model run and terminate that   
-!! specific stage if the parameters have been met   
 
 ==> vort2vel/src/vort2vel.F90 <==  
-!component that obtains the velocity from the voticity via  
+!component that obtains the velocity from the vorticity via  
 ! laplacian(A) = vort, where velocity = -curl(A)   
 
 ==> vorticity_tendency/src/vorticity_tendency.F90 <==  
@@ -90,6 +89,9 @@ module parcel_splitting_mod
 
 ==> writeparcels/src/writeparcels.F90 <==  
 !very basic parcel writing routine   
+
+==> writegrids/src/writegrids.F90 <==  
+!netcdf grid writing routines  
 
 ## Included scripts
 
@@ -102,7 +104,7 @@ visualise.py: older visualisation routine (obsolete?)
 
 ## NetCDF libraries
 
-We have included output to Netcdf in PMPIC. This requires a version of netcdf with parallel netcdf support
+We have made output to Netcdf available in PMPIC. This requires a version of netcdf with parallel netcdf support
 
 These libraries are available under ARCHER as the cray-hdf5-parallel cray-netcdf-hdf5parallel modules. Note that if you change compiler environment (compilation has been tested with the GNU compiler on ARCHER) you may need to unload and then reload the modules.
 
