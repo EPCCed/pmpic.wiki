@@ -126,7 +126,7 @@ sudo make install
 For netcdf (C, with the CURL library disabled)
 
 ```bash
-./configure CPPFLAGS=\
+./configure CPPFLAGS= \
 "-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include" \
 LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/zlib/lib" \
 --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90 \
@@ -137,8 +137,8 @@ sudo make install
 For netcdf (FORTRAN, here installed in the same directory after NETCDF C, note you will need both)
 
 ```bash
-./configure CPPFLAGS=\
-"-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include -I $HOME/dependencies/netcdf/include" \ LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/netcdf/lib -L$HOME/dependencies/netcdf/lib" \ --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90  
+./configure CPPFLAGS= \
+"-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include -I $HOME/dependencies/netcdf/include" \ LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/netcdf/lib -L$HOME/dependencies/netcdf/lib" \ --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90
 sudo make install
 ```
 
