@@ -163,4 +163,10 @@ Finally, you may need to set:
  export LD_LIBRARY_PATH="$HOME/dependencies/netcdf/lib:$HOME/dependencies/hdf5/lib:$HOME/dependencies/zlib/lib:$LD_LIBRARY_PATH"
 ```
 
-Before running
+Before running. Note, however, that setting the LD_LIBRARY_PATH may cause ncview to generate an error. You may want to set
+
+```bash
+export HDF5_DISABLE_VERSION_CHECK=1
+```
+
+Or empty the LD_LIBRARY_PATH before using ncview.
