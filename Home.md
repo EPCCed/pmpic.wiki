@@ -101,10 +101,10 @@ These libraries are available under ARCHER as the cray-hdf5-parallel cray-netcdf
 
 On your own system you may want to compile this version of netcdf as a standalone version, in which case you will need to set the NETCDF_ROOT environment variable to the path where you compile it. This is a bit tricky. It has been tested using the following libraries:
 
-   zlib-1.2.11 (https://zlib.net/)  
-   hdf5-1.10.4 (https://support.hdfgroup.org/ftp/HDF5/prev-releases/hdf5-1.10/hdf5-1.10.4/src/)  
-   netcdf-4.6.1 (https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)  
-   netcdf-fortran-4.4.4 (https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)  
+zlib-1.2.11 (https://zlib.net/)  
+hdf5-1.10.4 (https://support.hdfgroup.org/ftp/HDF5/prev-releases/hdf5-1.10/hdf5-1.10.4/src/)  
+netcdf-4.6.1 (https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)  
+netcdf-fortran-4.4.4 (https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)  
 
 For compilation, extract the tarballs, and make a directory to compile the libraries (e.g. $HOME/dependencies).
 
@@ -118,21 +118,26 @@ sudo make install
 For HDF5
 
 ```bash
-./configure --with-zlib=$HOME/dependencies/zlib --enable-parallel --prefix=$HOME/dependencies/hdf5 CC=mpicc CXX=mpicxx FC=mpif90  
+./configure --with-zlib=$HOME/dependencies/zlib --enable-parallel \
+--prefix=$HOME/dependencies/hdf5 CC=mpicc CXX=mpicxx FC=mpif90  
 sudo make install
 ```
 
 For netcdf (C, with the CURL library disabled)
 
 ```bash
-./configure CPPFLAGS="-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include" LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/zlib/lib" --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90 --enable-netcdf4 --disable-dap  
+./configure CPPFLAGS=\
+"-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include" \
+LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/zlib/lib" \
+--prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90 --enable-netcdf4 --disable-dap  
 sudo make install
 ```
 
 For netcdf (FORTRAN, here installed in the same directory after NETCDF C, note you will need both)
 
 ```bash
-./configure CPPFLAGS="-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include -I $HOME/dependencies/netcdf/include" LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/netcdf/lib -L$HOME/dependencies/netcdf/lib" --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90  
+./configure CPPFLAGS=\
+"-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include -I $HOME/dependencies/netcdf/include" \ LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/netcdf/lib -L$HOME/dependencies/netcdf/lib" \ --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90  
 sudo make install
 ```
 
