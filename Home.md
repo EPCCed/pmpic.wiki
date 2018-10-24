@@ -108,7 +108,10 @@ We have made output to Netcdf available in PMPIC. This requires a version of net
 
 These libraries are available under ARCHER as the cray-hdf5-parallel cray-netcdf-hdf5parallel modules. Note that if you change compiler environment (compilation has been tested with the GNU compiler on ARCHER) you may need to unload and then reload the modules.
 
-On your own system you may want to compile this version of netcdf as a standalone version, in which case you will need to set the NETCDF_ROOT environment variable to the path where you compile it. This is a bit tricky. It has been tested using the following libraries:
+On your own system you may want to compile this version of netcdf as a standalone version, in which case you will need to set the NETCDF_ROOT environment variable to the path where you compile it. This is a bit tricky. 
+Using ldd, you can check both which libraries monc is linked to as well as how libraries (.so files) link to other libraries.
+
+Compilation has been tested using the following libraries:
 
 zlib-1.2.11 (https://zlib.net/)  
 hdf5-1.10.4 (https://support.hdfgroup.org/ftp/HDF5/prev-releases/hdf5-1.10/hdf5-1.10.4/src/)  
@@ -172,3 +175,4 @@ export HDF5_DISABLE_VERSION_CHECK=1
 ```
 
 Or empty the LD_LIBRARY_PATH before using ncview.
+
