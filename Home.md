@@ -8,6 +8,13 @@ The MPIC model is described [here](https://rmets.onlinelibrary.wiley.com/doi/10.
 
 Parallel MPIC was developed as part of eCSE project 12-10 "A fully Lagrangian dynamical core for the Met Office NERC Cloud Model" 
 
+## Important
+
+When the code is slow, please first try running with
+``` bash
+export OMP_NUM_THREADS=1
+```
+
 ## Components
 
 ==> basic_parcelsetup/src/basic_parcelsetup.F90 <==  
