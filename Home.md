@@ -143,9 +143,17 @@ LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/netcdf/lib -L$HOME/d
 --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90
 sudo make install
 ```
-
 The compilation settings can be found by running:
 
 ```bash
 $HOME/dependencies/netcdf/bin/nf-config --all
 ```
+
+
+Finally, you may need to set:
+
+```bash
+ export LD_LIBRARY_PATH="$HOME/dependencies/netcdf/lib:$HOME/dependencies/hdf5/lib:$HOME/dependencies/zlib/lib:$LD_LIBRARY_PATH"
+```
+
+Before running
