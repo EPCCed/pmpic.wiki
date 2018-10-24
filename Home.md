@@ -91,4 +91,47 @@ display_parcels.py: renders a field based on a Gaussian kernel
 planner.py: calculates the approximate memory footprint of PMPIC (total and per process)  
 timing.py: reads previously created timing data (need to specify this beforehand in MONC configuration file)  
 visualise.py: older visualisation routine (obsolete?)  
- 
+
+
+## NetCDF libraries
+
+We have included output to Netcdf in PMPIC. This requires a version of netcdf with parallel netcdf support
+
+These libraries are available under ARCHER as the cray-hdf5-parallel cray-netcdf-hdf5parallel modules. Note that if you change compiler environment (compilation has been tested with the GNU compiler on ARCHER) you may need to unload and then reload the modules.
+
+On your own system you may want to compile this version of netcdf as a standalone version, in which case you will need to set the NETCDF_ROOT environment variable to the path where you compile it. This is a bit tricky. It has been tested using the following libraries:
+
+zlib-1.2.11 (https://zlib.net/)
+
+hdf5-1.10.4 (https://support.hdfgroup.org/ftp/HDF5/prev-releases/hdf5-1.10/hdf5-1.10.4/src/)
+
+netcdf-4.6.1 (https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)
+
+netcdf-fortran-4.4.4 (https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)
+
+For compilation, extract the tarballs, and make a directory to compile the libraries (e.g. $HOME/dependencies).
+
+For zlib:
+
+./configure --prefix=$HOME/dependencies/zlib CC=mpicc
+sudo make install
+
+For HDF5
+
+./configure --with-zlib=$HOME/dependencies/zlib --enable-parallel --prefix=$HOME/dependencies/hdf5 CC=mpicc CXX=mpicxx FC=mpif90
+sudo make install
+
+For netcdf (C, with the CURL library disabled)
+
+./configure CPPFLAGS="-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include" LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/zlib/lib" --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90 --enable-netcdf4 --disable-dap
+sudo make install
+
+For netcdf (FORTRAN, here installed in the same directory after NETCDF C, note you will need both)
+
+./configure CPPFLAGS="-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include -I $HOME/dependencies/netcdf/include" LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/netcdf/lib -L$HOME/dependencies/netcdf/lib" --prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90
+
+sudo make install
+
+The compilation settings can be found by running:
+
+$HOME/dependencies/netcdf/bin/nf-config --all
