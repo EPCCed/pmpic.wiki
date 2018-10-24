@@ -129,7 +129,8 @@ For netcdf (C, with the CURL library disabled)
 ./configure CPPFLAGS=\
 "-I $HOME/dependencies/zlib/include -I $HOME/dependencies/hdf5/include" \
 LDFLAGS="-L$HOME/dependencies/hdf5/lib -L$HOME/dependencies/zlib/lib" \
---prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90 --enable-netcdf4 --disable-dap  
+--prefix=$HOME/dependencies/netcdf CC=mpicc FC=mpif90 \
+--enable-netcdf4 --disable-dap  
 sudo make install
 ```
 
