@@ -8,6 +8,16 @@ The MPIC model is described [here](https://rmets.onlinelibrary.wiley.com/doi/10.
 
 Parallel MPIC was developed as part of eCSE project 12-10 "A fully Lagrangian dynamical core for the Met Office NERC Cloud Model" 
 
+## Running PMPIC
+
+Running pmpic should be as simple as executing:
+
+`[mpiexec/aprun ...] /path/to/monc --config=[config file]`
+
+The config file controls which components are run (and in what order) and also runtime parameters. There is also a global_config file which contains basic settings required for MONC to operate. This shouldn't be edited unless you know what you're doing.
+
+The config file and global_config should be placed in the working directory.
+
 ## Important
 
 When the code is slow, please first try running with
