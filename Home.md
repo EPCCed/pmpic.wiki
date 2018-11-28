@@ -38,6 +38,7 @@ When the code is slow, please first try running with
 ``` bash
 export OMP_NUM_THREADS=1
 ```
+as by default OpenMP uses all cores on your system, so you may end out running many more threads+processes than you have cores.
 
 ## Components
 
