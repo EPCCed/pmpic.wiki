@@ -18,6 +18,20 @@ The config file controls which components are run (and in what order) and also r
 
 The config file and global_config should be placed in the working directory.
 
+The default settings should run a 32^3 gridcell simulation of a spherical plume of moist buoyant air for 8 time units. When run on N processes, it should produce 9N grids_*.dat and parcels_*.dat files, n per process per timestep.
+
+The final files should have timestep number 144, and using `display_parcels.py` as
+
+`python display parcels.py 144 [N]` 
+
+(where N is the number of processes used in the simulation) you should get the following image:
+
+![](https://user-images.githubusercontent.com/17198605/49156538-82419900-f315-11e8-89a3-8533f580acc8.png)
+
+Congratulations you have successfully run PMPIC!
+
+The default case is small and should be able to run on a laptop in around a minute or less.
+
 ## Important
 
 When the code is slow, please first try running with
