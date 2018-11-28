@@ -30,14 +30,15 @@ export OMP_NUM_THREADS=1
 !! are located on this process.  
 
 ==> euler_integrator/src/euler_integrator.F90 <==  
-!A basic Euler integrator component  
+!A basic Euler integrator component (superseded by the RK4 integrator component) 
 
 ==> grid2partest/src/grid2partest.F90 <==  
 !sets up some parcels and grids then tests grid2par  
 
 ==> haloswapper/src/haloswapper.F90 <==  
 !> Performs halo swapping. In the parallel case this is between neighbouring processes  
-!! and in the serial case it still needs to wrap the halos around for the boundary conditions.   
+!! and in the serial case it still needs to wrap the halos around for the boundary conditions.
+**(Not used) **
 
 ==> laplinv_test/src/laplinv.F90 <==  
 !component that tests the tridiagonal laplacian inversion method  
@@ -48,20 +49,22 @@ export OMP_NUM_THREADS=1
 ==> parcel_mixing/src/parcel_mixing.F90 <==  
 ! Allows for parcel mixing - both the absorbtion and removal of small parcels and adding in new parcels to fill holes  
 
-==> parcelsetup_base/src/parcelsetup_base.F90 <==  
-!reads in parcel options from config file and allocates memory  
-!also places uniformly placed parcels in cells  
-
 ==> parcel_splitting/src/parcel_splitting.F90 <==  
 ! This module splits parcels if they have obtained a stretch larger than 4  
 module parcel_splitting_mod  
 
+==> parcelsetup_base/src/parcelsetup_base.F90 <==  
+!reads in parcel options from config file and allocates memory.
+!Also initialises parcel haloswapping and parcel interpolation routines.
+! Does **not** place any parcels, merely allocate memory for them.
+! This has to be done by a user-written component.
+
 ==> plume_parcelsetup/src/plume_parcelsetup.F90 <==  
-!reads in parcel options from config file and allocates memory  
-!also places uniformly placed parcels in cells  
+!Creates an initial condition of a spherical thermal from Dritschel et al. 2018
 
 ==> prescribed_parcel_velocity/src/velocity.F90 <==  
-!Component that prescribes parcel velocities  
+!Component that prescribes parcel velocities according to an analytical velocity field
+!(test component - do not use on prodiction runs)
 
 
 ==> readfromfile_parcelsetup/src/readfromfile_parcelsetup.F90 <==  
@@ -75,7 +78,7 @@ module parcel_splitting_mod
 !This should be called before the parcelsetup component   
 
 ==> simplesetup/src/simplesetup.F90 <==  
-! Sets up the thermal case
+! Sets up the thermal case (Not used)
 
 ==> terminationcheck/src/terminationcheck.F90 <==
 !> This component will check for termination conditions at stages of the model run and terminate that   
@@ -85,10 +88,10 @@ module parcel_splitting_mod
 ! laplacian(A) = vort, where velocity = -curl(A)   
 
 ==> vorticity_tendency/src/vorticity_tendency.F90 <==  
-!component that determines the vorticity tendency   
+!component that determines the vorticity tendency
 
 ==> writeparcels/src/writeparcels.F90 <==  
-!very basic parcel writing routine   
+!very basic parcel and grid writing routine   
 
 ==> writegrids/src/writegrids.F90 <==  
 !netcdf grid writing routines  
@@ -175,4 +178,3 @@ export HDF5_DISABLE_VERSION_CHECK=1
 ```
 
 Or empty the LD_LIBRARY_PATH before using ncview.
-
