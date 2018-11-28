@@ -18,7 +18,7 @@ The config file controls which components are run (and in what order) and also r
 
 The config file and global_config should be placed in the working directory.
 
-The default settings should run a 32^3 gridcell simulation of a spherical plume of moist buoyant air for 8 time units. When run on N processes, it should produce 9N grids_*.dat and parcels_*.dat files, n per process per timestep.
+The default settings should run a 32^3 gridcell simulation of a spherical plume of moist buoyant air for 8 time units. When run on N processes, it should produce 9N `grids_*.dat` and `parcels_*.dat` files, n per process per time step.
 
 The final files should have timestep number 144, and using `display_parcels.py` as
 
@@ -127,6 +127,31 @@ display_parcels.py: renders a field based on a Gaussian kernel
 planner.py: calculates the approximate memory footprint of PMPIC (total and per process)  
 timing.py: reads previously created timing data (need to specify this beforehand in MONC configuration file)  
 visualise.py: older visualisation routine (obsolete?)  
+
+## Writing your own initial condition component
+
+PMPIC comes with two initial condition components. The `basic_parcelsetup` component (which places parcels uniformly in space but does not assign any values to them) and the `plume_parcelsetup` component which sets up the initial condition used [here](https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3319). 
+
+To write your own initial condition component, it is easiest to create a copy of the `basic_parcelsetup` directory in `components/` and call it something else (let's say `my_parcelsetup`). Change into this directory and alter the name of `src/basic_parcelsetup.F90` to `src/my_parcelsetup.F90`. Also remember to modify the makefile in this directory to point to the newly renamed file. 
+
+Now to edit `my_parcelsetup.F90`. First of all, change the module name to `my_parcelsetup_mod`. Change the `basic_parcelsetup_get_descriptor` function to 
+
+```Fortran
+type(component_descriptor_type) function my_parcelsetup_get_descriptor()
+    my_parcelsetup_get_descriptor%name="my_parcelsetup"
+    my_parcelsetup_get_descriptor%version=0.1
+    my_parcelsetup_get_descriptor%initialisation=>initialisation_callback
+
+  end function my_parcelsetup_get_descriptor
+```
+
+Now you can go and edit the subroutine `initalisation_callback` to put in the initial conditions you want.
+
+To enable this component, alter your config file to have the line
+`my_parcelsetup_enabled=.true.`
+(ensuring that the other parcelsetup components are disabled). 
+
+After recompiling monc you should now be able to use your new component!
 
 
 ## NetCDF libraries
