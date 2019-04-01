@@ -219,7 +219,18 @@ $HOME/dependencies/netcdf/bin/nf-config --all
 Finally, you may need to set:
 
 ```bash
- export LD_LIBRARY_PATH="$HOME/dependencies/netcdf/lib:$HOME/dependencies/hdf5/lib:$HOME/dependencies/zlib/lib:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="$HOME/dependencies/netcdf/lib:$HOME/dependencies/hdf5/lib:$HOME/dependencies/zlib/lib:$LD_LIBRARY_PATH"
+```
+
+and
+
+```bash
+export NETCDF_ROOT="$HOME/dependencies/netcdf/"
+```
+and
+
+```bash
+export PKG_CONFIG_PATH="$HOME/dependencies/netcdf/lib/pkgconfig/:$PKG_CONFIG_PATH"
 ```
 
 Before running. Note, however, that setting the LD_LIBRARY_PATH may cause ncview to generate an error. You may want to set
