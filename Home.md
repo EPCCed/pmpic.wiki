@@ -188,6 +188,7 @@ For HDF5
 sudo make install
 ```
 
+In some cases. you may need to be even more specific (i.e. provide the full path) about the location of mpicc/mpicxx/mpif90.
 For netcdf (C, with the CURL library disabled)
 
 ```bash
