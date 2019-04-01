@@ -2,7 +2,7 @@
 
 ## Physics in PMPIC
 
-The MPIC model is described [here](https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3319). 
+The MPIC model is described [here](https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3319) and compared to MONC [here](https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/qj.3532). 
 
 ## PMPIC development
 
