@@ -233,7 +233,7 @@ and
 export PKG_CONFIG_PATH="$HOME/dependencies/netcdf/lib/pkgconfig/:$PKG_CONFIG_PATH"
 ```
 
-Before running. It could be worth adding these to your '''.bashrc''' file. Note, however, that setting the LD_LIBRARY_PATH may cause ncview to generate an error. You may want to set
+Before running. It could be worth adding these to your .bashrc file. Note, however, that setting the LD_LIBRARY_PATH may cause ncview to generate an error. You may want to set
 
 ```bash
 export HDF5_DISABLE_VERSION_CHECK=1
